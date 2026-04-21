@@ -1,0 +1,61 @@
+version: "3.8"
+services:
+  samba:
+    image: deathwalker66/samba
+    container_name: DEV.Samba
+    hostname: dev-samba  # Buena práctica añadir hostname
+    volumes:
+      - type: bind
+        source: ./SMB
+        target: /SMB
+      - type: bind
+        source: ./CFG
+        target: /CFG
+      - type: bind
+        source: ./SCP
+        target: /SCP
+      - type: bind
+        source: /mnt/Dock/Com
+        target: /COM
+      - type: bind
+        source: ./LOG
+        target: /var/log
+    ports:
+      # SSH
+      - target: 22
+        published: 31522
+        protocol: tcp
+        mode: host
+      # SMB/CIFS ports
+      - target: 135
+        published: 135
+        protocol: tcp
+        mode: host
+      - target: 137
+        published: 137
+        protocol: udp
+        mode: host
+      - target: 138
+        published: 138
+        protocol: udp
+        mode: host
+      - target: 139
+        published: 139
+        protocol: tcp
+        mode: host
+      - target: 445
+        published: 445
+        protocol: tcp
+        mode: host
+    networks:
+      - catnet
+    env_file: 
+      - .env
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true  # Mejor seguridad para Samba
+
+networks:
+  catnet:
+    name: catnet
+    external: true

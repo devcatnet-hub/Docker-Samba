@@ -17,9 +17,6 @@ services:
       - type: bind
         source: /mnt/Dock/Com
         target: /COM
-      - type: bind
-        source: ./LOG
-        target: /var/log
     ports:
       # SSH
       - target: 22
